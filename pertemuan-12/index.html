@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheMovieDB</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100">
+    <header class="bg-gray-900 flex justify-between px-4 lg:px-8 py-4 relative">
+        <h1 class="text-white">TheMovieDB</h1>
+        <nav id="menu-navigation" class="hidden lg:flex gap-4 text-red lg:text-white">
+            <a href="#" class="duration-300">Home</a>
+            <a href="#" class="duration-300">Popular</a>
+            <a href="#" class="duration-300">Favorites</a>
+        </nav>
+
+        <div id="mobile-hamburger" class="lg:hidden flex hover:cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-white">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+        </div>
+    </header>
+
+
+    <main class="px-4 lg:px-8 py-4">
+        <section id="movie-search" class="mb-4">
+            <form>
+                <input class="w-full border rounded border-gray-400 px-4 py-2" type="text" placeholder="Search for a movie..." />
+            </form>
+        </section>
+
+        <section id="movie-list" class="grid grid-cols-2 lg:grid-cols-4 gap-2 md:grid-cols-3 lg:gap-4">
+        </section>
+    </main>
+    
+
+    <script src="main.js" type="module"></script>
+</body>
+</html>
