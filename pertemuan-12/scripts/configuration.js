@@ -1,4 +1,5 @@
 const ACCESS_TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4OTFkODVmOWU0NjY1YTQ3MzU2M2EyYTM3YTExNjY3NSIsIm5iZiI6MTYwMjEzODU2NS42MTUsInN1YiI6IjVmN2ViMWM1YzgxMTNkMDAzNmFlOTRmNyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.KWXYD8yrQLDpM5EaDs5R0Qnb46wXkkavVR2i_g0Ga4A"
 const BASE_URL = "https://api.themoviedb.org/3"
+const MOCKAPI_URL = "https://6aec1f7bee39618d7bf8ef2b.mockapi.io/movie-db"
 
-export { ACCESS_TOKEN, BASE_URL }
+export { ACCESS_TOKEN, BASE_URL, MOCKAPI_URL }

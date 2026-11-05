@@ -12,7 +12,7 @@
         <nav id="menu-navigation" class="hidden lg:flex gap-4 text-red lg:text-white">
             <a href="/" class="duration-300">Home</a>
             <a href="#" class="duration-300">Popular</a>
-            <a href="#" class="duration-300">Favorites</a>
+            <a href="/favorites.html" class="duration-300">Favorites</a>
         </nav>
 
         <div id="mobile-hamburger" class="lg:hidden flex hover:cursor-pointer">
@@ -25,28 +25,22 @@
     <main class="px-4 lg:px-8 py-4">
        <div class="md:flex gap-4">
         <div class="md:w-1/4">
-            <img id="movie-poster" src="" alt="" class="w-full object-cover rounded-lg bg-gray-400" />
+            <img id="movie-poster" src="" alt="" class="w-full min-h-80 object-cover rounded-lg bg-gray-400" />
         </div>
         <div class="md:w-3/4">
             <h1 id="movie-title" class="md:text-4xl text-2xl font-bold md:mt-0 mt-4"></h1>
             <p id="movie-overview" class="text-gray-600 mt-4"></p>
+
+            <button id="add-to-favorites" type="button" class="bg-gray-900 text-white px-4 py-2 mt-4 rounded hover:bg-gray-700 transition duration-300 hover:cursor-pointer">
+               Loading...
+            </button>
         </div>
        </div>
     </main>
 
-    <!-- 
-    
-    Tampilkan : 
-    1. Genre
-    2. Backdrop image
-    3. Country
-    4. Release date
-    5. Runtime / Durasi -> convet ke jam dan menit
-
-    # Opsional 
-    6. Tambahkan Teaser / Trailer
-    
-    -->
+    <div id="toaster" class="absolute top-10 flex justify-center w-full duration-300 -mt-20">
+        <div class="bg-green-300 text-green-800 font-bold rounded px-4 py-2">Tambah Favorite Berhasil</div>
+    </div>
 
     <script src="./scripts/main.js" type="module"></script>
     <script src="./scripts/pages/detail.js" type="module"></script>
