@@ -2,6 +2,16 @@ import {Request, Response} from "express";
 import connection from "../database/connection.ts";
 import { ResultSetHeader } from "mysql2/promise";
 import {Book} from "../types.ts";
+import * as z from "zod";
+
+const BookSchema = z.object({
+    title: z.string(),
+    price: z.number(),
+    isbn: z.string(),
+    stock: z.number(),
+    category_id: z.number()
+});
+
 
 const BookController = {
     getAll : async (request : Request, response : Response) => {
@@ -35,14 +45,16 @@ const BookController = {
     create :  async(request : Request, response : Response) => {
         try{
             // 1 : Ambil data/body dari client request
-            const {title, isbn, price, stock, category_id} = request.body
+            const data = BookSchema.parse(request.body);
+
+            // TODO : Validate request
 
             // 2 : rangkai query menggunakan prepared statement
             const query = `INSERT INTO books(title, isbn, price, stock, category_id)
             VALUES(?, ?, ?, ?, ?)`
 
             // 3 : mereplace semua statent yang ada "?" dan langsung eksekusi query
-            const [results] = await connection.execute(query, [title, isbn, price, stock, category_id]);
+            const [results] = await connection.execute(query, [data.title, data.isbn, data.price, data.stock, data.category_id]);
 
             console.log(results);
 
@@ -50,47 +62,67 @@ const BookController = {
             response.json({
                 message: "Successfully create book"
             })
-        }catch(error){
+        } catch(error){
+            if(error instanceof z.ZodError){
+                response.status(422).json({
+                    message: "Please check your payload",
+                    body : error.issues
+                });
+            }
+
             response.status(500).json({
                 message: "Terjadi kesalahan"
             });
         }
     },
     update: async(request : Request, response : Response) => {
-        const {title, isbn, price, stock, category_id} = request.body
-        const {id} = request.params;
+        try{
+            const {title, isbn, price, stock, category_id} = request.body
+            const {id} = request.params;
 
-        // Jalanin Query Select
-        const queryCheck = "SELECT * FROM books WHERE id = ? LIMIT 1";
-        const [result] = await connection.query<Book[]>(queryCheck, [id]);
+            // Jalanin Query Select
+            const queryCheck = "SELECT * FROM books WHERE id = ? LIMIT 1";
+            const [result] = await connection.query<Book[]>(queryCheck, [id]);
 
-        // Cek apakah hasilnya ada
-        if(!result[0]){
-            response.status(404).json({
-                message: "Book is not found"
+            // Cek apakah hasilnya ada
+            if(!result[0]){
+                response.status(404).json({
+                    message: "Book is not found"
+                })
+            }
+
+            const query = "UPDATE books SET title = ?, isbn = ?, price = ?, stock = ?, category_id = ? WHERE id = ?";
+            const [updateResult] = await connection.query<ResultSetHeader>(query, [title, isbn, price, stock, category_id, id]);
+
+            if(updateResult.affectedRows < 1){
+                response.status(500).json({
+                    message: "Failed update book"
+                });
+            }
+
+            response.json({
+                message: "Successfully update book",
+                data: {
+                    id,
+                    title,
+                    isbn,
+                    stock,
+                    price,
+                    category_id
+                }
             })
-        }
+        }catch(error){
+            if(error instanceof z.ZodError){
+                response.status(422).json({
+                    message: "Please check your payload",
+                    body : error.issues
+                });
+            }
 
-        const query = "UPDATE books SET title = ?, isbn = ?, price = ?, stock = ?, category_id = ? WHERE id = ?";
-        const [updateResult] = await connection.query<ResultSetHeader>(query, [title, isbn, price, stock, category_id, id]);
-
-        if(updateResult.affectedRows < 1){
             response.status(500).json({
-                message: "Failed update book"
+                message: "Terjadi kesalahan"
             });
         }
-
-        response.json({
-            message: "Successfully update book",
-            data: {
-                id,
-                title,
-                isbn,
-                stock,
-                price,
-                category_id
-            }
-        })
     },
     delete:  async(request : Request, response : Response) => {
         const {id} = request.params;

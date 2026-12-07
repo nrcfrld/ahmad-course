@@ -8,3 +8,8 @@ export interface Book extends RowDataPacket {
     stock: number;
     category_id: number;
 }
+
+export interface Category extends RowDataPacket {
+    readonly id : number;
+    name : string;
+}

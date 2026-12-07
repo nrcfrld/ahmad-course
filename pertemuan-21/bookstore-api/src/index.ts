@@ -1,8 +1,8 @@
 import express, {Request, Response} from "express";
 import cors from "cors";
-import mysql, { ResultSetHeader } from 'mysql2/promise';
-import { Book } from "./types.ts";
-import BookController from "./controllers/BookController.ts";
+import BookRoutes from './routes/BookRoutes.ts';
+import CategoryRoutes from './routes/CategoryRoutes.ts';
+import AuthRoutes from './routes/AuthRoutes.ts';
 
 const app = express();
 
@@ -10,17 +10,24 @@ app.use(cors()); // Allow origin : *
 app.use(express.json());
 
 app.get('/', (request : Request, response : Response) => {
-    response.send({
-        message: "Hello from Express"
-    });
+    response.send("OK");
 })
 
+app.use('/auth', AuthRoutes);
+app.use('/books',BookRoutes);
+app.use('/categories', CategoryRoutes);
 
-app.get("/books", BookController.getAll);
-app.post("/books", BookController.create)
-app.put('/books/:id', BookController.update)
-app.delete('/books/:id',BookController.delete)
-app.get('/books/:id', BookController.get)
+
+// Modul User management (CRUD User)
+
+// Modul Auth (Login, Register, Forgot Password)
+
+
+
+// 1 frontend dan 1 backend
+// localhost:5500 dan localhost:4444
+
+// localhost:5500/api => localhost:4444
 
 
 // TASK :
