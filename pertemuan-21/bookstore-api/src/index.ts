@@ -3,6 +3,7 @@ import cors from "cors";
 import BookRoutes from './routes/BookRoutes.ts';
 import CategoryRoutes from './routes/CategoryRoutes.ts';
 import AuthRoutes from './routes/AuthRoutes.ts';
+import authMiddleware from "./middlewares/authMiddleware.ts"
 
 const app = express();
 
@@ -14,8 +15,8 @@ app.get('/', (request : Request, response : Response) => {
 })
 
 app.use('/auth', AuthRoutes);
-app.use('/books',BookRoutes);
-app.use('/categories', CategoryRoutes);
+app.use('/books',authMiddleware, BookRoutes);
+app.use('/categories', authMiddleware, CategoryRoutes);
 
 
 // Modul User management (CRUD User)
@@ -45,7 +46,11 @@ app.use('/categories', CategoryRoutes);
 // password === password confirmation
 // password lama akan diupdate jadi password baru
 
-// Library mysql2
+// Sesi 24
+// 1. Samain structure folder
+// 2. API CRUD cars, category. (semua table)
+// 3. Register makesure password dihashed
+// 4. Untuk post dan put harus validasi dengan Zod beserta dengan responsenya 422 kalau errornya payload atau gagal validasi
 
 app.listen(4444, () => {
     console.log('Server berjalan di port 4444');
